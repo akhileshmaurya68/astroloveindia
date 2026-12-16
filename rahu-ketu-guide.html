@@ -80,6 +80,15 @@ select{padding:10px;border-radius:8px;border:1px solid var(--pur);font-family:in
 footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;font-size:.88rem}
 @media(max-width:900px){.hero{display:block;min-height:0;padding:0 0 70px;background:var(--deep)}.hero-img{position:relative;inset:auto;aspect-ratio:16/9}.hero-img:after{background:linear-gradient(180deg,rgba(36,16,72,0) 70%,var(--deep) 100%)}.hero-copy{width:auto;max-width:640px;padding:22px 6% 0}.hero h1{font-size:clamp(1.9rem,6vw,2.6rem)}.hero p{font-size:1rem}}
 @media(max-width:800px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;padding:16px 5%}nav.open{display:flex}.two{grid-template-columns:1fr}}
+
+/* ---- Vedic Astrology pull-down ---- */
+.dd{position:relative}
+.dd-btn{background:none;border:0;color:#fff;font:inherit;font-size:.9rem;opacity:.9;cursor:pointer;padding:0}
+.dd-btn:hover,.dd.open .dd-btn{color:var(--gold)}
+.dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:170px;background:var(--deep);border:1px solid rgba(232,180,76,.35);border-radius:10px;padding:8px 0;box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:5}
+.dd-menu a{display:block;padding:8px 18px;white-space:nowrap}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}
+@media(max-width:800px){.dd-menu{position:static;border:0;box-shadow:none;padding:4px 0 4px 14px;min-width:0}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:none}.dd.open .dd-menu{display:block}}
 </style><style>table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #e3d8f3;padding:8px;text-align:left;vertical-align:top}.scroll{overflow-x:auto}ul,ol{padding-left:22px}details{border-bottom:1px solid #e3d8f3;padding:10px 0}section h2{margin-top:36px}svg{width:100%;height:auto;display:block;background:#241048}</style>
 </head>
 <body>
@@ -87,7 +96,7 @@ footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;fo
 <header>
 <a class="logo" href="index.html#top"><i class="fa-solid fa-om"></i> astroloveindia.com</a>
 <button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-<nav id="nav"><a href="index.html#basics">Basics</a><a href="index.html#kundali">Kundali</a><a href="index.html#dasha">Dasha</a><a href="index.html#saturn">Saturn</a><a href="how-to-get-rid-of-manglik-dosh.html">Manglik</a><a href="index.html#rahu">Rahu-Ketu</a><a href="index.html#habits">Habits</a><a href="index.html#remedies">Remedies</a><a href="index.html#wealth">Wealth</a><a href="index.html#career">Career</a><a href="index.html#love">Marriage</a><a href="index.html#abroad">Abroad</a><a href="index.html#invest">Invest</a></nav>
+<nav id="nav"><div class="dd"><button class="dd-btn" aria-expanded="false" aria-haspopup="true">Vedic Astrology <i class="fa-solid fa-caret-down"></i></button><div class="dd-menu"><a href="index.html#basics">Basics</a><a href="index.html#kundali">Kundali</a><a href="index.html#dasha">Dasha</a></div></div><a href="planetary-transites-in-2026-2027.html">Planetary Transits In 2026 - 2027</a><a href="index.html#saturn">Saturn</a><a href="how-to-get-rid-of-manglik-dosh.html">Manglik</a><a href="index.html#rahu">Rahu-Ketu</a><a href="index.html#habits">Habits</a><a href="index.html#remedies">Remedies</a><a href="index.html#wealth">Wealth</a><a href="index.html#career">Career</a><a href="index.html#love">Marriage</a><a href="index.html#abroad">Abroad</a><a href="index.html#invest">Invest</a></nav>
 </header>
 <div class="ticker" role="marquee" aria-label="Domain for sale notice"><div class="track">
 <span><i class="fa-solid fa-bullhorn"></i> This domain and website is for sale. Contact : <a href="https://wa.me/919967915689" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91-9967915689</a> on whatsapp only or send email to : <a href="mailto:akhileshmaurya68@gmail.com">akhileshmaurya68@gmail.com</a></span>
@@ -279,6 +288,6 @@ footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;fo
 <p><small>For education and reflection only. Astrology is not a substitute for medical, legal or financial advice.</small></p>
 </div></section></main>
 <footer>© astroloveindia.com · <a href="index.html">Home</a></footer>
-<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');</script>
+<script>document.querySelectorAll('.dd-btn').forEach(b=>b.onclick=()=>{const o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('.dd').classList.remove('open')));document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');</script>
 </body>
 </html>

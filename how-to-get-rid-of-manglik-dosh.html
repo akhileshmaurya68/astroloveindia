@@ -94,6 +94,15 @@ details{background:#fff;border-radius:10px;margin:10px 0;padding:12px 18px;box-s
 summary{cursor:pointer;color:var(--pur);font-weight:bold}
 .dark .card p,.dark .card h4{color:var(--ink)}.dark .card h4{color:var(--pur)}
 nav a[aria-current]{color:var(--gold)}
+
+/* ---- Vedic Astrology pull-down ---- */
+.dd{position:relative}
+.dd-btn{background:none;border:0;color:#fff;font:inherit;font-size:.9rem;opacity:.9;cursor:pointer;padding:0}
+.dd-btn:hover,.dd.open .dd-btn{color:var(--gold)}
+.dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:170px;background:var(--deep);border:1px solid rgba(232,180,76,.35);border-radius:10px;padding:8px 0;box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:5}
+.dd-menu a{display:block;padding:8px 18px;white-space:nowrap}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}
+@media(max-width:800px){.dd-menu{position:static;border:0;box-shadow:none;padding:4px 0 4px 14px;min-width:0}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:none}.dd.open .dd-menu{display:block}}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WL8VC2S5"></script>
 <script>
@@ -107,7 +116,7 @@ nav a[aria-current]{color:var(--gold)}
 <header>
 <a class="logo" href="index.html"><i class="fa-solid fa-om"></i> astroloveindia.com</a>
 <button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-<nav id="nav"><a href="index.html#basics">Basics</a><a href="index.html#kundali">Kundali</a><a href="index.html#dasha">Dasha</a><a href="index.html#saturn">Saturn</a><a href="how-to-get-rid-of-manglik-dosh.html" aria-current="page">Manglik</a><a href="index.html#rahu">Rahu-Ketu</a><a href="index.html#habits">Habits</a><a href="index.html#remedies">Remedies</a><a href="index.html#wealth">Wealth</a><a href="index.html#career">Career</a><a href="index.html#love">Marriage</a><a href="index.html#abroad">Abroad</a><a href="index.html#invest">Invest</a></nav>
+<nav id="nav"><div class="dd"><button class="dd-btn" aria-expanded="false" aria-haspopup="true">Vedic Astrology <i class="fa-solid fa-caret-down"></i></button><div class="dd-menu"><a href="index.html#basics">Basics</a><a href="index.html#kundali">Kundali</a><a href="index.html#dasha">Dasha</a></div></div><a href="planetary-transites-in-2026-2027.html">Planetary Transits In 2026 - 2027</a><a href="index.html#saturn">Saturn</a><a href="how-to-get-rid-of-manglik-dosh.html" aria-current="page">Manglik</a><a href="index.html#rahu">Rahu-Ketu</a><a href="index.html#habits">Habits</a><a href="index.html#remedies">Remedies</a><a href="index.html#wealth">Wealth</a><a href="index.html#career">Career</a><a href="index.html#love">Marriage</a><a href="index.html#abroad">Abroad</a><a href="index.html#invest">Invest</a></nav>
 </header>
 <div class="ticker" role="marquee" aria-label="Domain for sale notice"><div class="track">
 <span><i class="fa-solid fa-bullhorn"></i> This domain and website is for sale. Contact : <a href="https://wa.me/919967915689" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91-9967915689</a> on whatsapp only or send email to : <a href="mailto:akhileshmaurya68@gmail.com">akhileshmaurya68@gmail.com</a></span>
@@ -309,7 +318,7 @@ No new CSS is needed. It uses your existing .grid, .card, .callout, .tick classe
 <p>© astroloveindia.com · All rights reserved</p>
 </footer>
 <script>
-document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('.dd-btn').forEach(b=>b.onclick=()=>{const o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('.dd').classList.remove('open')));document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
 document.querySelectorAll('header nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
 </script>
 </body>

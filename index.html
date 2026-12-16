@@ -94,6 +94,16 @@ select{padding:10px;border-radius:8px;border:1px solid var(--pur);font-family:in
 footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;font-size:.88rem}
 @media(max-width:900px){.hero{display:block;min-height:0;padding:0 0 70px;background:var(--deep)}.hero-img{position:relative;inset:auto;aspect-ratio:16/9}.hero-img:after{background:linear-gradient(180deg,rgba(36,16,72,0) 70%,var(--deep) 100%)}.hero-copy{width:auto;max-width:640px;padding:22px 6% 0}.hero h1{font-size:clamp(1.9rem,6vw,2.6rem)}.hero p{font-size:1rem}}
 @media(max-width:800px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;padding:16px 5%}nav.open{display:flex}.two{grid-template-columns:1fr}}
+
+/* ---- Vedic Astrology pull-down ---- */
+.dd{position:relative}
+.dd-btn{background:none;border:0;color:#fff;font:inherit;font-size:.9rem;opacity:.9;cursor:pointer;padding:0}
+.dd-btn:hover,.dd.open .dd-btn{color:var(--gold)}
+.dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:170px;background:var(--deep);border:1px solid rgba(232,180,76,.35);border-radius:10px;padding:8px 0;box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:5}
+.dd-menu a{display:block;padding:8px 18px;white-space:nowrap}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}
+footer .disc{margin:10px auto;max-width:900px;font-size:.84rem;opacity:.95}
+@media(max-width:800px){.dd-menu{position:static;border:0;box-shadow:none;padding:4px 0 4px 14px;min-width:0}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:none}.dd.open .dd-menu{display:block}}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WL8VC2S5"></script>
 <script>
@@ -107,7 +117,7 @@ footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;fo
 <header>
 <a class="logo" href="#top"><i class="fa-solid fa-om"></i> astroloveindia.com</a>
 <button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-<nav id="nav"><a href="#basics">Basics</a><a href="#kundali">Kundali</a><a href="#dasha">Dasha</a><a href="#saturn">Saturn</a><a href="how-to-get-rid-of-manglik-dosh.html">Manglik</a><a href="#rahu">Rahu-Ketu</a><a href="#habits">Habits</a><a href="#remedies">Remedies</a><a href="#wealth">Wealth</a><a href="#career">Career</a><a href="#love">Marriage</a><a href="#abroad">Abroad</a><a href="#invest">Invest</a></nav>
+<nav id="nav"><div class="dd"><button class="dd-btn" aria-expanded="false" aria-haspopup="true">Vedic Astrology <i class="fa-solid fa-caret-down"></i></button><div class="dd-menu"><a href="#basics">Basics</a><a href="#kundali">Kundali</a><a href="#dasha">Dasha</a></div></div><a href="planetary-transites-in-2026-2027.html">Planetary Transits In 2026 - 2027</a><a href="#saturn">Saturn</a><a href="how-to-get-rid-of-manglik-dosh.html">Manglik</a><a href="#rahu">Rahu-Ketu</a><a href="#habits">Habits</a><a href="#remedies">Remedies</a><a href="#wealth">Wealth</a><a href="#career">Career</a><a href="#love">Marriage</a><a href="#abroad">Abroad</a><a href="#invest">Invest</a></nav>
 </header>
 <div class="ticker" role="marquee" aria-label="Domain for sale notice"><div class="track">
 <span><i class="fa-solid fa-bullhorn"></i> This domain and website is for sale. Contact : <a href="https://wa.me/919967915689" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91-9967915689</a> on whatsapp only or send email to : <a href="mailto:akhileshmaurya68@gmail.com">akhileshmaurya68@gmail.com</a></span>
@@ -172,6 +182,7 @@ footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;fo
 <p>The Dasha is the planetary "season" running in your life. The 120-year Vimshottari cycle starts from the Moon's birth nakshatra. <strong>Dasha shows what you are ripe to experience; transit (gochar) shows when the event is triggered.</strong> A promise in the chart delivers only when the running dasha and a supportive transit agree.</p>
 <div class="bar"><span style="width:5.8%">Ke 7</span><span style="width:16.7%">Ve 20</span><span class="g" style="width:5%">Su 6</span><span style="width:8.3%">Mo 10</span><span style="width:5.8%">Ma 7</span><span style="width:15%">Ra 18</span><span style="width:13.3%">Ju 16</span><span class="g" style="width:15.8%">Sa 19</span><span style="width:14.2%">Me 17</span></div>
 <p>Within a Mahadasha run sub-periods (Antardasha). Rule of thumb: the dasha lord's house position and lordship set the theme for years, and the sub-lord colours the months.</p>
+<p><a class="btn" href="planetary-transites-in-2026-2027.html"><i class="fa-solid fa-hourglass-half"></i> Read: Planetary Transits In 2026 - 2027</a></p>
 </div></section>
 
 <section id="nature"><div class="wrap">
@@ -270,6 +281,7 @@ footer{background:var(--deep);color:#d9cdf0;text-align:center;padding:34px 6%;fo
 
 <footer>
 <p><i class="fa-solid fa-circle-info"></i> This site is for education and reflection. Astrology is not a substitute for medical, legal or financial advice; for investments, consult a SEBI-registered advisor.</p>
+<p class="disc">Disclaimer: The astrological readings, predictions, and remedies on astroloveindia.com are for spiritual and informational purposes only and do not guarantee specific outcomes. They are not a substitute for professional medical, legal, financial, or psychological advice. Use of this site is at your own discretion and risk.</p>
 <p>© astroloveindia.com · All rights reserved</p>
 </footer>
 
@@ -278,6 +290,7 @@ const L={Aries:"Mars-ruled: defence, sports, engineering, surgery, real estate, 
 const s=document.getElementById('lagna'),o=document.getElementById('out');
 Object.keys(L).forEach(k=>s.add(new Option(k,k)));
 s.onchange=()=>{o.innerHTML=s.value?'<strong>'+s.value+' Lagna:</strong> '+L[s.value]+'<br><small>Confirm using your 10th lord, Sun, Saturn and the running dasha.</small>':'Result appears here.'};
+document.querySelectorAll('.dd-btn').forEach(b=>b.onclick=()=>{const o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('.dd').classList.remove('open')));
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
 </script>
